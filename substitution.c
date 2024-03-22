@@ -11,6 +11,12 @@ int main(int argc, string argv[])
         printf("Wrong command #\n");
         return 1;
     }
+    //checks if key is 26 characters
+    if(strlen(argv[1]) != 26)
+    {
+        printf("Must be 26 characters\n");
+        return 1;
+    }
     //checks if the command line prompt is only alphabetical characters
     for(int i = 0, j = strlen(argv[1]); i < j; i++)
     {
@@ -39,6 +45,7 @@ int main(int argc, string argv[])
         printf("Duplicate letters found\n");
         return 1;
     }
+
 
     string plaintext = get_string("Plaintext: ");
     string key = argv[1];
