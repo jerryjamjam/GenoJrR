@@ -174,7 +174,7 @@ bool print_winner(void)
     }
     for(int i = 0; i < candidate_count; i++)
     {
-        if(candidates[i].votes == max)
+        if(candidates[i].votes == max && candidates[i].votes >= total_votes / 2)
         {
             printf("%s\n", candidates[i].name);
             return true;
@@ -190,7 +190,7 @@ int find_min(void)
     int min = 100;
     for(int i = 0; i < candidate_count; i++)
     {
-        if(candidates[i].votes < min)
+        if(candidates[i].votes < min && candidates[i].eliminated == false)
         {
             min = candidates[i].votes;
         }
