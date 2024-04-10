@@ -174,7 +174,7 @@ bool print_winner(void)
     }
     for(int i = 0; i < candidate_count; i++)
     {
-        if(candidates[i].votes == max && candidates[i].votes >= total_votes / 2)
+        if(candidates[i].votes == max && candidates[i].votes > total_votes / 2)
         {
             printf("%s\n", candidates[i].name);
             return true;
