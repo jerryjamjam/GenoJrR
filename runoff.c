@@ -144,13 +144,16 @@ void tabulate(void)
 {
     // TODO
     //update the number of votes a candidate gets
-    for(int i = 0; i < candidate_count; i++)
+    for(int i = 0; i < voter_count; i++)
     {
-        for(int j = 0; j < voter_count; j++)
+        for(int j = 0; j < candidate_count; j++)
         {
-            if(i == preferences[j][0])
+            //preferences[i][j] gives you the jth prefered candidate for the ith voter
+            //
+            if(candidates[preferences[i][j]].eliminated == false)
             {
-                candidates[i].votes++;
+                candidates[preferences[i][j]].votes++;
+                break;
             }
         }
     }
