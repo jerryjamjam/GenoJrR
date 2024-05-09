@@ -90,6 +90,17 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                     }
                 }
             }
+            for(int m = 0; m < height; m++)
+            {
+                for(int n = 0; n < width; n++)
+                {
+                    copy[i][j] = image[i][j];
+                }
+            }
+            for(int o = 0; o < height; o++)
+            {
+                for(int p = 0; p < width; p++)
+                {
                     copy[i][j].rgbtRed = round((float)sumred / valid_pixel);
                     copy[i][j].rgbtBlue = round((float)sumblue / valid_pixel);
                     copy[i][j].rgbtGreen = round((float)sumgreen / valid_pixel);
@@ -98,6 +109,8 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                     image[i][j].rgbtRed = copy[i][j].rgbtRed;
                     image[i][j].rgbtBlue = copy[i][j].rgbtBlue;
                     image[i][j].rgbtGreen = copy[i][j].rgbtGreen;
+                }
+            }
         }
     }
     return;
