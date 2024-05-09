@@ -101,15 +101,13 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             {
                 for(int p = 0; p < width; p++)
                 {
-                    image[i][j].rgbtRed = round((float)sumred / valid_pixel);
-                    image[i][j].rgbtBlue = round((float)sumblue / valid_pixel);
-                    image[i][j].rgbtGreen = round((float)sumgreen / valid_pixel);
-
-
+                    image[o][p].rgbtRed = round((float)sumred / valid_pixel);
+                    image[o][p].rgbtBlue = round((float)sumblue / valid_pixel);
+                    image[o][p].rgbtGreen = round((float)sumgreen / valid_pixel);
+                }
                     image[i][j].rgbtRed = copy[i][j].rgbtRed;
                     image[i][j].rgbtBlue = copy[i][j].rgbtBlue;
                     image[i][j].rgbtGreen = copy[i][j].rgbtGreen;
-                }
             }
         }
     }
