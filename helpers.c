@@ -1,5 +1,6 @@
 #include "helpers.h"
 #include <math.h>
+#include <stdio.h>
 // Convert image to grayscale
 void grayscale(int height, int width, RGBTRIPLE image[height][width])
 {
@@ -80,7 +81,6 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             int sumred = 0;
             int sumblue = 0;
             int sumgreen = 0;
-
             for(int k = i - 1; k <= i + 1; k++)
             {
                 for(int l = j - 1; l <= j + 1; l++)
@@ -92,15 +92,29 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                         sumred += copy[k][l].rgbtRed;
                         sumblue += copy[k][l].rgbtBlue;
                         sumgreen += copy[k][l].rgbtGreen;
+
+            if(i == 1 && j == 1)
+            {
+            printf("%d\n", sumred);
+            printf("%d\n", sumblue);
+            printf("%d\n", sumgreen);
+            printf("%d\n", valid_pixels);
+            }
                     }
                 }
             }
             new_image[i][j].rgbtRed = round((float)sumred / valid_pixels);
-            copy[i][j].rgbtRed = new_image[i][j].rgbtRed;
             new_image[i][j].rgbtBlue = round((float)sumblue / valid_pixels);
-            copy[i][j].rgbtBlue = new_image[i][j].rgbtBlue;
             new_image[i][j].rgbtGreen = round((float)sumgreen / valid_pixels);
-            copy[i][j].rgbtGreen = new_image[i][j].rgbtGreen;
+        }
+    }
+    for(int m = 0; m < height; m++)
+    {
+        for(int n = 0; n < width; n++)
+        {
+            image[m][n] = new_image[m][n];
         }
     }
 }
+
+
