@@ -68,14 +68,17 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
     RGBTRIPLE copy[height][width];
+
     for(int i = 0; i < height; i++)
     {
         for(int j = 0; j < width; j++)
         {
-            int valid_pixel = 0;
+            copy[i][j] = image[i][j];
+
+            int valid_pixels = 0;
             int sumred = 0;
-            int sumgreen = 0;
             int sumblue = 0;
+            int sumgreen = 0;
 
             for(int k = i - 1; k <= i + 1; k++)
             {
@@ -83,34 +86,17 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 {
                     if(k >= 0 && k < height && l >= 0 && l < width)
                     {
-                    valid_pixel++;
-                    sumred += copy[k][l].rgbtRed;
-                    sumblue += copy[k][l].rgbtBlue;
-                    sumgreen += copy[k][l].rgbtGreen;
+                        valid_pixels++;
+
+                        sumred += copy[k][l].rgbtRed;
+                        sumblue += copy[k][l].rgbtBlue;
+                        sumgreen += copy[k][l].rgbtGreen;
                     }
                 }
             }
-            for(int m = 0; m < height; m++)
-            {
-                for(int n = 0; n < width; n++)
-                {
-                    copy[m][n] = image[m][n];
-                }
-            }
-            for(int o = 0; o < height; o++)
-            {
-                for(int p = 0; p < width; p++)
-                {
-                    image[o][p].rgbtRed = round((float)sumred / valid_pixel);
-                    image[o][p].rgbtBlue = round((float)sumblue / valid_pixel);
-                    image[o][p].rgbtGreen = round((float)sumgreen / valid_pixel);
-                }
-                    image[i][j].rgbtRed = copy[i][j].rgbtRed;
-                    image[i][j].rgbtBlue = copy[i][j].rgbtBlue;
-                    image[i][j].rgbtGreen = copy[i][j].rgbtGreen;
-            }
+            image[i][j].rgbtRed = round((float)sumred / valid_pixels);
+            image[i][j].rgbtBlue = round((float)sumblue / valid_pixels);
+            image[i][j].rgbtGreen = round((float)sumgreen / valid_pixels);
         }
     }
-    return;
 }
-
