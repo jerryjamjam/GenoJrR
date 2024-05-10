@@ -68,14 +68,13 @@ void reflect(int height, int width, RGBTRIPLE image[height][width])
 
 void blur(int height, int width, RGBTRIPLE image[height][width])
 {
-    RGBTRIPLE copy[height][width];
+
     RGBTRIPLE new_image[height][width];
 
     for(int i = 0; i < height; i++)
     {
         for(int j = 0; j < width; j++)
         {
-            copy[i][j] = image[i][j];
 
             int valid_pixels = 0;
             int sumred = 0;
@@ -89,9 +88,9 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                     {
                         valid_pixels++;
 
-                        sumred += copy[k][l].rgbtRed;
-                        sumblue += copy[k][l].rgbtBlue;
-                        sumgreen += copy[k][l].rgbtGreen;
+                        sumred += image[k][l].rgbtRed;
+                        sumblue += image[k][l].rgbtBlue;
+                        sumgreen += image[k][l].rgbtGreen;
                     }
                 }
             }
