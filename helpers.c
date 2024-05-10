@@ -92,14 +92,6 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                         sumred += copy[k][l].rgbtRed;
                         sumblue += copy[k][l].rgbtBlue;
                         sumgreen += copy[k][l].rgbtGreen;
-
-            if(i == 1 && j == 1)
-            {
-            printf("%d\n", sumred);
-            printf("%d\n", sumblue);
-            printf("%d\n", sumgreen);
-            printf("%d\n", valid_pixels);
-            }
                     }
                 }
             }
