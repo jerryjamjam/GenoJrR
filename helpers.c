@@ -103,11 +103,4 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
             copy[i][j].rgbtGreen = new_image[i][j].rgbtGreen;
         }
     }
-    for(int m = 0; m < height; m++)
-    {
-        for(int n = 0; n < width; n++)
-        {
-            image[m][n] = new_image[m][n];
-        }
-    }
 }
