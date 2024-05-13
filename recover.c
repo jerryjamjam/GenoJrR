@@ -16,7 +16,11 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    uint8_t buffer[512];
+    uint8_t *buffer = malloc(512 * sizeof(uint8_t));
+    if(buffer == NULL)
+    {
+        return 1;
+    }
     int jpg_number = 0;
     char jpg_name[8];
 
@@ -38,9 +42,9 @@ int main(int argc, char *argv[])
     {
          fwrite(buffer, sizeof(buffer), 1, current_file);
     }
-    fclose(card);
     }
-
+    free(buffer);
+    fclose(card);
 }
 
 
