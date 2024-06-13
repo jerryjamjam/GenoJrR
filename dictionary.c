@@ -73,7 +73,7 @@ bool load(const char *dictionary)
             if(n == NULL)
             {
                 fclose(f);
-                return 1;
+                return false;
             }
 
             strcpy(n->word, buffer);
