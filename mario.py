@@ -2,8 +2,9 @@ import cs50
 
 height = cs50.get_int("Height? ")
 
-if height < 1 or height > 8:
+if height < 0 or height > 8:
         print("Invalid height, please input 1-8")
+        exit()
 for i in range(height):
     for j in range(height - i - 1):
         print(" ", end="")
