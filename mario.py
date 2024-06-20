@@ -6,15 +6,4 @@ while True:
         break
 
 for i in range(height):
-    
-
-
-    for j in range(height - i - 1):
-        print(" ", end="")
-    for k in range(i + 1):
-        print("#", end="")
-    print("  ", end="")
-    for m in range(i + 1):
-        print("#", end="")
-    print()
-
+    print(" " * (height - i - 1) + "#" * (i + 1) + "  " + "#" * (i + 1))
