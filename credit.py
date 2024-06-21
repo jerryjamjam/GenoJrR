@@ -18,6 +18,7 @@ while True:
         digit2 = int(cardnumber[j])
         sum2 = sum2 + digit2
     sum = sum + sum2
+    print(sum)
     if sum % 10 != 0:
             print("INVALID")
     first2 = int(cardnumber[:2])
@@ -27,5 +28,7 @@ while True:
         print("MASTERCARD")
     if int(cardnumber[0]) == 4:
         print("VISA")
+    else:
+        print("INVALID")
     break
-#add the digits that are not multiplied by 2 to sum as well
+
