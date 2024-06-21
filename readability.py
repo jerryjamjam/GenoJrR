@@ -2,7 +2,7 @@ string = input("What is your input? ")
 
 charcount = 0
 for i in range(len(string)):
-    if string[i] != " ":
+    if string[i].isalpha():
         charcount = charcount + 1
 
 wordcount = len(str.split(string))
