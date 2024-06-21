@@ -19,13 +19,13 @@ while True:
         sum2 = sum2 + digit2
     sum = sum + sum2
     if sum % 10 != 0:
-            print("Not Valid")
+            print("INVALID")
     first2 = int(cardnumber[:2])
     if first2 == 34 or first2 == 37:
         print("AMEX")
     if first2 >= 51 and first2 <= 55:
-        print("Mastercard")
+        print("MASTERCARD")
     if int(cardnumber[0]) == 4:
-        print("Visa")
+        print("VISA")
     break
 #add the digits that are not multiplied by 2 to sum as well
