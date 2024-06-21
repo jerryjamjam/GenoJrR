@@ -12,7 +12,12 @@ sentencecount = string.count('.') + string.count('!') + string.count('?')
 l = charcount / wordcount * 100
 s = sentencecount / wordcount * 100
 index = round(.0588 * l - 0.296 * s - 15.8)
-print(f"Grade {index}")
+if index < 1:
+    print("Before Grade 1")
+if index > 16:
+    print("Grade 16+")
+else:
+    print(f"Grade {index}")
 
 #number of words
 #average number of letters per 100 words
