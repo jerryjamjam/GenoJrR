@@ -25,7 +25,8 @@ def main():
     for row in rows:
         if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
             print(row['name'])
-        else:
+            found = True
+        if not found:
             print("No match")
             return
 
