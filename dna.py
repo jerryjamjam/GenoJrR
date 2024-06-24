@@ -7,6 +7,7 @@ def main():
     # TODO: Check for command-line usage
     if len(sys.argv) != 3:
         print("Please enter suitable command")
+        return 1
     # TODO: Read database file into a variable
     filename = sys.argv[1]
     rows = []
@@ -21,6 +22,17 @@ def main():
     AGATC = longest_match(seq, 'AGATC')
     AATG = longest_match(seq, 'AATG')
     TATC = longest_match(seq, 'TATC')
+
+    with open(filename) as file:
+        reader = csv.DictReader(file)
+
+        str = reader.names[1:]
+        for row in reader:
+            if seq[str] != int(row[str]):
+                break
+        else:
+            print(row['name'])
+        print("No match")
     # TODO: Check database for matching profiles
     found = False
     for row in rows:
