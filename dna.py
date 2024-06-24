@@ -30,7 +30,6 @@ def main():
             break
     if not found:
         print("No match")
-    return
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
