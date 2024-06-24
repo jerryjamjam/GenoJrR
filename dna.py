@@ -23,7 +23,9 @@ def main():
     TATC = longest_match(seq, 'TATC')
     # TODO: Check database for matching profiles
     found = False
+    print(f"AGATC: {AGATC}, AATG: {AATG}, TATC: {TATC}")
     for row in rows:
+        print(f"Row: {row}")
         if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
             print(row['name'])
             found = True
