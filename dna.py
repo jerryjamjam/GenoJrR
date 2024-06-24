@@ -19,8 +19,8 @@ def main():
             for row in csv.DictReader(file):
                 rows.append(row)
     except FileNotFoundError:
-        print(f"Could not open" {filename})
-
+        print(f"Could not open {filename}")
+        return 1
     # TODO: Read DNA sequence file into a variable
     filename2 = sys.argv[2]
     try:
@@ -28,7 +28,7 @@ def main():
             seq = file.read().strip()
     except FileNotFoundError:
         print(f"Could not open {filename2}. ")
-
+        return 1
     # TODO: Find longest match of each STR in DNA sequence
     str_count = {}
     for str in str_headers:
@@ -36,7 +36,7 @@ def main():
 
     # TODO: Check database for matching profiles
     for row in rows:
-        if all(str_counts[str] == int(row[str]) for str in str_headers):
+        if all(str_count[str] == int(row[str]) for str in str_headers):
             print(row['name'])
             return 0
     print("No match")
