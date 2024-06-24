@@ -28,16 +28,17 @@ def main():
         str_count[str] = longest_match(seq, str)
 
     # TODO: Check database for matching profiles
+    found = False
     for row in rows:
         match = True
         for str, count in str_count.items():
             if int(row[str]) != count:
                 match = False
                 break
-            if match:
-                print(row['name'])
-                match = True
-                break
+        if match:
+            print(row['name'])
+            found = True
+            break
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
