@@ -22,6 +22,7 @@ def main():
     AATG = longest_match(seq, 'AATG')
     TATC = longest_match(seq, 'TATC')
     # TODO: Check database for matching profiles
+    found = False
     for row in rows:
         if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
             print(row['name'])
@@ -29,7 +30,7 @@ def main():
             break
         if not found:
             print("No match")
-            return
+    return
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
