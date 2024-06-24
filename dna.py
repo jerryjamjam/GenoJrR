@@ -16,7 +16,7 @@ def main():
         with open(filename) as file:
             reader = csv.DictReader(file)
             str_headers = reader.fieldnames[1:]
-            for row in csv.DictReader(file):
+            for row in reader:
                 rows.append(row)
     except FileNotFoundError:
         print(f"Could not open {filename}")
