@@ -25,6 +25,8 @@ def main():
     for row in rows:
         if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
             print(row['name'])
+        else:
+            print("No match")
             return
 
 def longest_match(sequence, subsequence):
