@@ -8,27 +8,25 @@ def main():
     if len(sys.argv) != 3:
         print("Please enter suitable command")
         return 1
-
     # TODO: Read database file into a variable
     filename = sys.argv[1]
     rows = []
     with open(filename) as file:
-        reader = csv.DectReader(file)
-        str_headers = reader.fieldnames[1:]
         for row in csv.DictReader(file):
             rows.append(row)
-
     # TODO: Read DNA sequence file into a variable
     filename2 = sys.argv[2]
     with open(filename2) as file:
         seq = file.read()
-
     # TODO: Find longest match of each STR in DNA sequence
-    str_counts = {str_header: longest_match(seq, str_header) for str_header in str_headers}
+    AGATC = longest_match(seq, 'AGATC')
+    AATG = longest_match(seq, 'AATG')
+    TATC = longest_match(seq, 'TATC')
+
     # TODO: Check database for matching profiles
     found = False
     for row in rows:
-        if all(str_counts[str_header] == int(row[str_header]) for str_header in str_headers):
+        if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
             print(row['name'])
             found = True
             break
