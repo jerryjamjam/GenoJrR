@@ -28,8 +28,8 @@ def main():
             print(row['name'])
             found = True
             break
-        if not found:
-            print("No match")
+    if not found:
+        print("No match")
     return
 
 def longest_match(sequence, subsequence):
