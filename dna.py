@@ -8,30 +8,36 @@ def main():
     if len(sys.argv) != 3:
         print("Please enter suitable command")
         return 1
+
     # TODO: Read database file into a variable
     filename = sys.argv[1]
     rows = []
     with open(filename) as file:
         for row in csv.DictReader(file):
             rows.append(row)
+
     # TODO: Read DNA sequence file into a variable
     filename2 = sys.argv[2]
     with open(filename2) as file:
         seq = file.read()
+
     # TODO: Find longest match of each STR in DNA sequence
-    AGATC = longest_match(seq, 'AGATC')
-    AATG = longest_match(seq, 'AATG')
-    TATC = longest_match(seq, 'TATC')
+    strs = ['AGATC', 'TTTTTTCT', 'AATG', 'TCTAG', 'GATA', 'TATC', 'GAAA', 'TCTG']
+    str_count = {}
+    for str in strs:
+        str_count[str] = longest_match(seq, str)
 
     # TODO: Check database for matching profiles
-    found = False
     for row in rows:
-        if int(row['AGATC']) == AGATC and int(row['AATG']) == AATG and int(row['TATC']) == TATC:
-            print(row['name'])
-            found = True
-            break
-    if not found:
-        print("No match")
+        match = True
+        for str, count in str_count.items():
+            if int(row[str]) != count:
+                match = False
+                break
+            if match:
+                print(row['name'])
+                match = True
+                break
 
 def longest_match(sequence, subsequence):
     """Returns length of longest run of subsequence in sequence."""
