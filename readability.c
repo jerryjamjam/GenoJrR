@@ -47,5 +47,16 @@ int main(void)
     float s = (float)sentencecount / wordcount * 100;
     float index = .0588 * l - 0.296 * s - 15.8;
     int rounded_index = round(index);
-    printf("Grade %i\n", rounded_index);
+    if (rounded_index < 1)
+    {
+        printf("Before Grade 1");
+    }
+    else if (rounded_index > 16)
+    {
+        printf("Grade 16+);
+    }
+    else
+    {
+        printf("Grade %i\n", rounded_index);
+    }
 }
