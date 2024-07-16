@@ -53,7 +53,7 @@ int main(void)
     }
     else if (rounded_index > 16)
     {
-        printf("Grade 16+);
+        printf("Grade 16+");
     }
     else
     {
