@@ -1,7 +1,7 @@
 def main():
     answer = input("What is the Great Question of Life, the Universe and Everything? ").lower().strip()
-
-    if answer == "42" or answer == "forty two" or answer == "forty-two":
+    legit_answers = ["42", "forty two", "forty-two"]
+    if answer in legit_answers:
         print("Yes")
     else:
         print("No")
