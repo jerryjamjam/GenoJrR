@@ -1,5 +1,5 @@
 def main():
-    file_name = input("File name: ").lower().strip()
+    file_name = input("File name: ")
     file_types = {
         ".gif": "image/gif",
         ".jpg": "image/jpg",
