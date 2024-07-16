@@ -13,6 +13,6 @@ def main():
         if file_name.endswith(extension):
             print(file_types[extension])
             break
-        else:
-            print("application/octet-stream")
+    else:
+        print("application/octet-stream")
 main()
