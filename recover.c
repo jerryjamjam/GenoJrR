@@ -22,7 +22,7 @@ int main(int argc, char *argv[])
 
     FILE *current_file = NULL;
 
-    while(fread(buffer, sizeof(buffer), 1, card) == 1)
+    while(fread(buffer, sizeof(buffer), 1, input_file) == 1)
     {
     if(buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
     {
