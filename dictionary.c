@@ -82,8 +82,6 @@ bool load(const char *dictionary)
             table[bucket] = n;
 
             total_words++;
-
-            printf("loaded word: %s into bucket: %d\n", buffer, bucket);
         }
     }
     fclose(f);
