@@ -70,24 +70,24 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
 {
 
     RGBTRIPLE new_image[height][width];
-
+    //iterate over i and j because pixels are 2 dimensional
     for(int i = 0; i < height; i++)
     {
         for(int j = 0; j < width; j++)
         {
-
             int valid_pixels = 0;
             int sumred = 0;
             int sumblue = 0;
             int sumgreen = 0;
+            //iterate over k and j with + and - to check pixels surrounding the current pixel
             for(int k = i - 1; k <= i + 1; k++)
             {
                 for(int l = j - 1; l <= j + 1; l++)
                 {
+                    //check the validity of a surrounding pixel
                     if(k >= 0 && k < height && l >= 0 && l < width)
                     {
                         valid_pixels++;
-
                         sumred += image[k][l].rgbtRed;
                         sumblue += image[k][l].rgbtBlue;
                         sumgreen += image[k][l].rgbtGreen;
