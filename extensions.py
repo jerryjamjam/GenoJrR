@@ -2,7 +2,7 @@ def main():
     file_name = input("File name: ").lower().strip()
     file_types = {
         ".gif": "image/gif",
-        ".jpg": "image/jpg",
+        ".jpg": "image/jpeg",
         ".jpeg": "image/jpeg",
         ".png": "image/png",
         ".pdf": "application/pdf",
