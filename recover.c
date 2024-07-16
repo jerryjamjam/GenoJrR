@@ -9,8 +9,8 @@ int main(int argc, char *argv[])
         printf("correct usage\n");
         return 1;
     }
-    FILE *card = fopen(argv[1], "r");
-    if(card == NULL)
+    FILE *input_file = fopen(argv[1], "r");
+    if(input_file == NULL)
     {
         printf("image cannot be opened\n");
         return 1;
@@ -39,7 +39,7 @@ int main(int argc, char *argv[])
          fwrite(buffer, sizeof(buffer), 1, current_file);
     }
     }
-    fclose(card);
+    fclose(input_file);
     if(current_file != NULL)
     {
         fclose(current_file);
