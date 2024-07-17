@@ -1,26 +1,23 @@
 def main():
-    while True:
-        try:
-            x = float(input("What is x? "))
-            break
-        except ValueError:
-            print("please choose valid number")
-    y = " " + input("What is y? ") + " "
-    while True:
-        try:
-            z = float(input("What is z? "))
-            break
-        except ValueError:
-            print("please choose valid number")
+    try:
+        components = input("What is your operation? ").split()
+        x = float(components[0])
+        y = components[1]
+        z = float(components[2])
 
-    if y == " - ":
-        print("{:.1f}".format(x - z))
-    elif y == " + ":
-        print("{:.1f}".format(x + z))
-    elif y == " / ":
-        print("{:.1f}".format(x / z))
-    elif y == " * ":
-        print("{:.1f}".format(x * z))
-    else:
-        print("please choose valid operator")
+        if y == "-":
+            print("{:.1f}".format(x - z))
+        elif y == "+":
+            print("{:.1f}".format(x + z))
+        elif y == "/":
+            print("{:.1f}".format(x / z))
+        elif y == "*":
+            print("{:.1f}".format(x * z))
+        else:
+            print("please choose valid operator")
+
+    except (ValueError, IndexError):
+        print("Invalid input")
+
 main()
+
