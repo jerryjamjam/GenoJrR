@@ -9,7 +9,7 @@ def main():
         print("lunch time")
 
     elif time >= 18 and time <= 19:
-        print("diner time")
+        print("dinner time")
 
 def convert(time):
     hours, minutes = map(int, time.split(":"))
