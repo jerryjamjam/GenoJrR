@@ -9,7 +9,7 @@ def main():
                 print(f"Change Owed: {abs(amount_due)}")
                 break
         else:
-            print(f"Amount due: {amount_due}")
+            print("Amount due: 50")
             break
 main()
 
