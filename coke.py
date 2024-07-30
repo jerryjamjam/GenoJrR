@@ -8,7 +8,7 @@ def main():
             if amount_due <= 0:
                 print(f"Change Owed: {abs(amount_due)}")
                 break
-        if coin_in not in [25, 10, 5]:
+        else:
             print(f"Amount due: {amount_due}")
 main()
 
