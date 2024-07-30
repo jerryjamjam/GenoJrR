@@ -10,5 +10,6 @@ def main():
                 break
         else:
             print(f"Amount due: {amount_due}")
+            break
 main()
 
