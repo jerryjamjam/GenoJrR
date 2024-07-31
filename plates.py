@@ -18,12 +18,12 @@ def is_valid(plate):
             if first_digit == False:
                 if char != '0':
                     return False
-                if not char.isdigit():
-                    return False
+                first_digit == True
                 if char.isdigit():
                     return False
                 else:
                     return True
+    return True
 
 main()
 
