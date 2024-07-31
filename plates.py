@@ -20,7 +20,7 @@ def is_valid(plate):
             if first_digit == False:
                 if letter == '0':
                     return False
-                break
+                first_digit = True
             else:
                 return True
 
@@ -31,3 +31,4 @@ main()
 # numbers must come at the end done
 # first number cannot be 0
 # no puncuation marks or spaces done
+
