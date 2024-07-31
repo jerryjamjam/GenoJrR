@@ -13,11 +13,11 @@ def is_valid(plate):
     if not plate[0].isalpha() and not plate[1].isalpha():
         return False
     first_digit = False
-    for char in plate:
+    for char in plate[::-1]:
         if char.isdigit():
             if first_digit == False:
-                if char == '0' or not plate[-1]:
-                    return False
+                if char == '0':
+                    return True
                 first_digit = True
     return True
 
