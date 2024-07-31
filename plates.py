@@ -12,7 +12,7 @@ def is_valid(plate):
         return False
     if not plate[0].isalpha() and not plate[1].isalpha():
         return False
-    if not plate[-1].isdigit() and not plate[-2].isdigit():
+    if not plate[-1].isdigit():
             return False
     first_digit = False
     for letter in plate:
@@ -21,8 +21,7 @@ def is_valid(plate):
                 if letter == '0':
                     return False
                 first_digit = True
-            else:
-                return True
+        return True
 
 main()
 
