@@ -19,10 +19,11 @@ def is_valid(plate):
                 if char == '0':
                     return False
                 first_digit = True
-
+        return True
 
 main()
 
 # numbers cannot be used in the middle of the plate. they must come last IF there are any
 # and the first number cannot be '0'
 
+ 
