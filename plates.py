@@ -19,7 +19,7 @@ def is_valid(plate):
                 if char == '0':
                     return False
                 first_digit = True
-                return True
+    return True
 
 main()
 
