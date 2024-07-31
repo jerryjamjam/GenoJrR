@@ -13,13 +13,14 @@ def is_valid(plate):
     if not plate[0].isalpha() and not plate[1].isalpha():
         return False
     first_digit = False
-    for char in plate[::-1]:
+    for index, char in enumerate(plate[::-1]):
         if char.isdigit():
             if first_digit == False:
                 if char != '0':
                     return False
                 first_digit = True
-    if not char.isdigit():
+    remaining_string = plate[::-1][:index]
+    if any(char.isdigit() for char in remaining_string):
         return False
     return True
 
