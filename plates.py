@@ -20,13 +20,14 @@ def is_valid(plate):
             if first_digit == False:
                 if letter == '0':
                     return False
-                first_digit = True
-        return True
+                break
+            else:
+                return True
 
 main()
 
 # must start with atleast two letters done
 # max 6 min 2 done
-# numbers must come at the end
-# first number cannot be 0 done
+# numbers must come at the end done
+# first number cannot be 0
 # no puncuation marks or spaces done
