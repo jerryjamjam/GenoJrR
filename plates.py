@@ -8,13 +8,13 @@ def main():
     or len(new_plate) < 2
     or not (new_plate[0].isalpha() and new_plate[1].isalpha())
     or not (new_plate[-1].isdigit() and new_plate[-2].isdigit())):
-        print("invalid plate")
+        print("Invalid")
     first_digit = False
     for letter in new_plate:
         if letter.isdigit():
             if first_digit == False:
                 if letter == '0':
-                    print("invalid plate")
+                    print("Invalid")
                     break
                 first_digit = True
             print("Valid")
