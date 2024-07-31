@@ -10,7 +10,7 @@ def is_valid(plate):
         return False
     if len(plate) > 6 or len(plate) < 2:
         return False
-    if not plate[0].isalpha() and plate[1].isalpha():
+    if not plate[0].isalpha() and not plate[1].isalpha():
         return False
     first_digit = False
     for letter in plate:
