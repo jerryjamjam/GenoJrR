@@ -17,7 +17,7 @@ def is_valid(plate):
         if char.isdigit():
             if first_digit == False:
                 if char == '0':
-                    return True
+                    return False
                 first_digit = True
     return True
 
