@@ -19,7 +19,7 @@ def is_valid(plate):
                 if char != '0':
                     return False
                 first_digit = True
-    remaining_string = plate[::-1][:index]
+    remaining_string = plate[::-1][:index-1]
     if any(char.isdigit() for char in remaining_string):
         return False
     return True
