@@ -24,7 +24,6 @@ def is_valid(plate):
                     return False
                 else:
                     return True
-    return True
 
 main()
 
