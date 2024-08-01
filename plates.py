@@ -12,21 +12,19 @@ def is_valid(plate):
         return False
     if not plate[0].isalpha() and not plate[1].isalpha():
         return False
-    first_digit = False
-    for index, char in enumerate(plate[::-1]):
+    #index is a variable that holds the currect index of the loop.
+    for index, char in enumerate(plate):
         if char.isdigit():
-            if first_digit == False:
-                if char != '0':
-                    return False
-                first_digit = True
-    remaining_string = plate[::-1][:index-1]
-    if any(char.isdigit() for char in remaining_string):
-        return False
-    return True
+            first_digit = index
+            break
+    for char in plate[first_digit:]:
+        if not char.isdigit():
+            return False
+    else:
+        return True
 
 main()
 
 # numbers cannot be used in the middle of the plate. they must come last IF there are any
 # and the first number cannot be '0'
-
 
