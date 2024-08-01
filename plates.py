@@ -16,6 +16,8 @@ def is_valid(plate):
     for index, char in enumerate(plate):
         if char.isdigit():
             first_digit = index
+            if plate[first_digit] == '0':
+                return False
             break
     for char in plate[first_digit:]:
         if not char.isdigit():
