@@ -24,11 +24,10 @@ def is_valid(plate):
     if first_digit == None:
         return True
     for char in plate[first_digit:]:
-        if first_digit != None:
-            if not char.isdigit():
-                return False
-        else:
-            return True
+        if not char.isdigit():
+            return False
+    else:
+        return True
 
 main()
 
