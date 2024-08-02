@@ -24,7 +24,7 @@ def main():
         "Watermelon": "80"
     }
 
-    fruit = input("Item: ").lower
+    fruit = input("Item: ")
     if fruit in fruits:
             calories = fruits[fruit]
             print(f"{calories}")
