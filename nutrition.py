@@ -1,5 +1,6 @@
 import sys
-
+#i could have made the og dict with all lowercase, but wanted to make it a little more challenging.
+#simply needed to make a copy of the dict with .lower() included and use the og value in the new dict.
 def main():
     fruits =   {
         "Apple": "130",
