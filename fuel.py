@@ -16,5 +16,7 @@ while True:
         break
     except ValueError:
         print("Please input a fraction")
+    except ZeroDivisionError:
+        print("Please input a fraction")
 
 
