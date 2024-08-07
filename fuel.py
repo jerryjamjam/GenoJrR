@@ -9,7 +9,7 @@ while True:
             raise ValueError
         numerator = int(numerator)
         denominator = int(denominator)
-        if numerator >= denominator:
+        if numerator > denominator:
             raise ValueError
         fraction = Fraction(numerator, denominator)
         guage = Fraction(1)
