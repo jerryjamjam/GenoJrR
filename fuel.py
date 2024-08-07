@@ -2,18 +2,11 @@ from fractions import Fraction
 
 while True:
     try:
-        iinput = input("Fraction: ")
-
-        numerator, denominator = iinput.split('/')
-        if not (numerator.isdigit() and denominator.isdigit()):
+        userinput = input("Fraction: ")
+        fraction = Fraction(userinput)
+        if fraction > 1:
             raise ValueError
-        numerator = int(numerator)
-        denominator = int(denominator)
-        if numerator > denominator:
-            raise ValueError
-        fraction = Fraction(numerator, denominator)
-        guage = Fraction(1)
-        percentage = round(float(fraction / guage) * 100)
+        percentage = round(float(fraction) * 100)
         if percentage >= 99:
             print("F")
         elif percentage <= 1:
