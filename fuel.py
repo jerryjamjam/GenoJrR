@@ -14,8 +14,6 @@ while True:
         fraction = Fraction(numerator, denominator)
         guage = Fraction(1)
         percentage = round(float(fraction / guage) * 100)
-        if percentage == 100:
-            print ("F")
         if percentage >= 99:
             print("F")
         elif percentage <= 1:
