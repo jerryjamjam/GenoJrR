@@ -4,7 +4,7 @@ try:
     input = input("Fraction: ")
     fraction = Fraction(input)
     guage = Fraction(1)
-    percentage = float(fraction / guage) * 100
+    percentage = round(float(fraction / guage) * 100)
     if percentage > 99:
         print("F")
     elif percentage < 1:
