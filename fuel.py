@@ -5,9 +5,9 @@ try:
     fraction = Fraction(input)
     guage = Fraction(1)
     percentage = round(float(fraction / guage) * 100)
-    if percentage > 99:
+    if percentage >= 99:
         print("F")
-    elif percentage < 1:
+    elif percentage <= 1:
         print("E")
     else:
         print (f"{percentage}%")
