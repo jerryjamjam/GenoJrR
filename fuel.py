@@ -3,8 +3,7 @@ from fractions import Fraction
 while True:
     try:
         iinput = input("Fraction: ")
-        if iinput.count('/') != 1:
-            raise ValueError
+
         numerator, denominator = iinput.split('/')
         if not (numerator.isdigit() and denominator.isdigit()):
             raise ValueError
@@ -15,6 +14,8 @@ while True:
         fraction = Fraction(numerator, denominator)
         guage = Fraction(1)
         percentage = round(float(fraction / guage) * 100)
+        if percentage == 100:
+            print ("F")
         if percentage >= 99:
             print("F")
         elif percentage <= 1:
