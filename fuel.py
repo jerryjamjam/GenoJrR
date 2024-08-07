@@ -14,7 +14,7 @@ while True:
         else:
             print (f"{percentage}%")
         break
-    except ValueError and ZeroDivisionError:
+    except ValueError:
         print("Please input a fraction")
 
 
