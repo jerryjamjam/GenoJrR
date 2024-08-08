@@ -1,13 +1,15 @@
-
 def main():
-    items = []
+    items = {}
     while True:
         try:
-            items.append(input(""))
+            item = input("")
+            if item in items:
+                 items[item] += 1
+            else:
+                 items[item] = 1
         except EOFError:
             break
-    items = sorted(items)
-    for i, item in enumerate(items, start = 1):
-        print(f"{i} {item.upper()}")
+    for item, count in sorted(items.items()):
+            print(f"{count} {item.upper()}")
 main()
 
