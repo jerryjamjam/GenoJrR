@@ -28,7 +28,7 @@ def main():
             elif " " in date:
                 parts = date.split(" ")
                 if parts[0].isdigit():
-                    break
+                    continue
                 month, day, year = parts[0], int(parts[1].strip(",")), int(parts[2])
                 if day <= 31:
                         if month in months:
