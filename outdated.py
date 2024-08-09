@@ -15,7 +15,7 @@ def main():
             "December": 12
         }
         try:
-            date = input("Date: ")
+            date = input("Date: ").strip()
 
             if "/" in date:
                 parts = date.split("/")
