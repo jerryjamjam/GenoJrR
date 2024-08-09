@@ -17,9 +17,6 @@ def main():
         try:
             date = input("Date: ")
 
-            if "," not in date or "/" not in date:
-                continue
-
             if "/" in date:
                 parts = date.split("/")
                 month, day, year = int(parts[0]), int(parts[1]), int(parts[2])
@@ -37,6 +34,8 @@ def main():
                         if month in months:
                             print(f"{int(year)}-{months[month]:02}-{day:02}")
                             break
+            if "," not in date or "/" not in date:
+                continue
 
         except ValueError:
             break
