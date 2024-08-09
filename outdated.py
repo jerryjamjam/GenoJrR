@@ -25,7 +25,7 @@ def main():
                         break
 
 
-            elif " " in date:
+            elif "," in date or " " in date:
                 parts = date.split(" ")
                 month, day, year = parts[0], int(parts[1].strip(",")), int(parts[2])
                 if day <= 31:
