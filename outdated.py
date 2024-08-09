@@ -16,6 +16,10 @@ def main():
         }
         try:
             date = input("Date: ")
+
+            if "," in date or "/" in date:
+                continue
+
             if "/" in date:
                 parts = date.split("/")
                 month, day, year = int(parts[0]), int(parts[1]), int(parts[2])
@@ -23,8 +27,6 @@ def main():
                     if 1 <= int(month) <= 12:
                         print(f"{int(year)}-{int(month):02}-{int(day):02}")
                         break
-            elif "," not in date or "/" not in date:
-                    break
 
             elif " " in date and "," in date:
                 parts = date.split(" ")
