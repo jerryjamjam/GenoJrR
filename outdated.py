@@ -17,7 +17,7 @@ def main():
         try:
             date = input("Date: ")
 
-            if "," in date or "/" in date:
+            if "," not in date or "/" not in date:
                 continue
 
             if "/" in date:
