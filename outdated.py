@@ -27,7 +27,7 @@ def main():
 
             elif "," in date or " " in date:
                 parts = date.split(" ")
-                day, month, year = parts[0], int(parts[1].strip(",")), int(parts[2])
+                day, month, year = int(parts[0]), parts[1].strip(","), int(parts[2])
                 if day <= 31:
                     if parts[0] in months:
                         print(f"{int(year)}-{months[month]:02}-{day:02}")
