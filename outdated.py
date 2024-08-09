@@ -35,8 +35,10 @@ def main():
                             print(f"{int(year)}-{months[month]:02}-{day:02}")
                             break
 
-            elif " " not in date or "/" not in date:
-                break
+            else:
+                if " " not in date or "/" not in date:
+                    break
+
         except ValueError:
             break
 main()
