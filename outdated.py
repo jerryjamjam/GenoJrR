@@ -17,7 +17,7 @@ def main():
         try:
             date = input("Date: ")
 
-            if " " in date and "/" in date:
+            if "/" in date:
                 parts = date.split("/")
                 if parts[0].isdigit():
                     month, day, year = int(parts[0]), parts[1], parts[2]
