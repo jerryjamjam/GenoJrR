@@ -25,7 +25,7 @@ def main():
                         break
 
 
-            elif " " in date:
+            elif " " in date and "," in date:
                 parts = date.split(" ")
                 if parts[0].isdigit():
                     continue
@@ -35,8 +35,8 @@ def main():
                             print(f"{int(year)}-{months[month]:02}-{day:02}")
                             break
 
-            #elif " " not in date or "/" not in date:
-                #break
+            elif " " not in date or "/" not in date:
+                break
         except ValueError:
             break
 main()
