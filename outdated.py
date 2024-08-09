@@ -36,7 +36,7 @@ def main():
                             break
 
             else:
-                if " " not in date or "/" not in date:
+                if "," not in date or "/" not in date:
                     break
 
         except ValueError:
