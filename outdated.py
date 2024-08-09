@@ -32,8 +32,6 @@ def main():
                     if parts[0] in months:
                         print(f"{int(year)}-{months[month]:02}-{day:02}")
                         break
-                    else:
-                        break
 
         except ValueError:
             break
