@@ -20,7 +20,7 @@ def main():
                 parts = date.split("/")
                 month, day, year = parts[0], int(parts[1]), int(parts[2])
                 if int(parts[1]) <= 31:
-                    print(f"{int(year)}-{int(day):02}-{int(month):02}")
+                    print(f"{int(year)}-{int(month):02}-{int(day):02}")
 
 
 
