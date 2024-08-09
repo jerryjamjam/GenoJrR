@@ -19,11 +19,12 @@ def main():
 
             if "/" in date:
                 parts = date.split("/")
-                month, day, year = int(parts[0]), parts[1], parts[2]
-                if int(parts[1]) <= 31:
-                    if 1 <= int(month) <= 12:
-                        print(f"{int(year)}-{int(month):02}-{int(day):02}")
-                        break
+                if parts[0].isdigit():
+                    month, day, year = int(parts[0]), parts[1], parts[2]
+                    if int(parts[1]) <= 31:
+                        if 1 <= int(month) <= 12:
+                            print(f"{int(year)}-{int(month):02}-{int(day):02}")
+                            break
 
             elif " " in date and "," in date:
                 parts = date.split(" ")
