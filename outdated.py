@@ -1,25 +1,39 @@
 import re
 
 def main():
-    while True:
-        pattern1 = r"^(\d{1})-(\d{1})-(\d{4})$"
-        pattern2 = r"^([A-Za-z]+)-(\d{2})-(\d{4})$"
+    months = {
+        "January": 1,
+        "February": 2,
+        "March": 3,
+        "April": 4,
+        "May": 5,
+        "June": 6,
+        "July": 7,
+        "August": 8,
+        "September": 9,
+        "October": 10,
+        "November": 11,
+        "December": 12
+    }
 
-        date = input("Date: ")
-        match1 = re.match(pattern1, date)
-        match2 = re.match(pattern2, date)
+    date = input("Date: ")
+    if "/" in date:
+        parts = date.split("/")
+        month, day, year = parts[0], int(parts[1]), int(parts[2])
+        if int(parts[1]) <= 31:
+            print(f"{int(year)}-{day:02}-{month:02}")
 
-        if match1:
-            month, day, year = match1.groups()
-            if 1 <= int(day) <= 31:
-                print(f"{year}-{month}-{day}")
-                break
-        elif match2:
-            month, day, year = match1.groups()
-            if 1<= int(day) <= 31:
-                print(f"{year}-{month}-{day}")
-                break
-        else:
-            return
+
+
+    elif " " in date:
+        parts = date.split(" ")
+        month, day, year = parts[0], int(parts[1].strip(",")), int(parts[2])
+        if day <= 31:
+            if month in months:
+                print(f"{int(year)}-{months[month]:02}-{day:02}")
+
+
+    else:
+        print("NO")
 
 main()
