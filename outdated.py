@@ -20,7 +20,8 @@ def main():
                 parts = date.split("/")
                 month, day, year = parts[0], int(parts[1]), int(parts[2])
                 if int(parts[1]) <= 31:
-                    print(f"{int(year)}-{int(month):02}-{int(day):02}")
+                    if month in months:
+                        print(f"{int(year)}-{int(month):02}-{int(day):02}")
 
 
 
@@ -30,7 +31,8 @@ def main():
                 if day <= 31:
                     if month in months:
                         print(f"{int(year)}-{months[month]:02}-{day:02}")
-
+            else:
+                print("NO")
         except: ValueError
         break
 main()
