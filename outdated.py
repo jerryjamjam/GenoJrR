@@ -25,15 +25,15 @@ def main():
                         break
 
 
-            elif "," in date or " " in date:
+            elif " " in date:
                 parts = date.split(" ")
+                if parts[0].isdigit():
+                    break
                 month, day, year = parts[0], int(parts[1].strip(",")), int(parts[2])
                 if day <= 31:
-                    
                         if month in months:
                             print(f"{int(year)}-{months[month]:02}-{day:02}")
                             break
-
         except ValueError:
             break
 main()
