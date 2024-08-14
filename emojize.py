@@ -6,8 +6,6 @@ def main():
         emoji_output = emoji.emojize(emoji_input, language='alias')
         print(f"Output: {emoji_output}")
         break
-
-
 main()
 
 
