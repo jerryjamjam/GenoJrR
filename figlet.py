@@ -14,14 +14,15 @@ def main():
             print(f"Output:\n{output}")
 
         elif len(argv) == 3 and (argv[1] == "-f" or argv[1] == "--font"):
-            if argv[1] == "-f":
-                font_name = argv[2]
-                figlet = pyfiglet.Figlet(font = font_name)
-                user_input = input("Input: ")
-                output = figlet.renderText(user_input)
-                print(f"Output:\n\n{output}")
-            elif argv[1] != "-f":
-                  sys.exit
+            if argv[2] == "--font":
+                if argv[1] == "-f":
+                    font_name = argv[2]
+                    figlet = pyfiglet.Figlet(font = font_name)
+                    user_input = input("Input: ")
+                    output = figlet.renderText(user_input)
+                    print(f"Output:\n\n{output}")
+                elif argv[1] != "-f":
+                    sys.exit
 
         elif len(argv) == 2:
               sys.exit
