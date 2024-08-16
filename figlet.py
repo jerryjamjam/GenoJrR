@@ -1,4 +1,5 @@
 from sys import argv
+import sys
 import pyfiglet
 import random
 
@@ -10,12 +11,13 @@ def main():
             user_input = input("Input: ")
             output = figlet.renderText(user_input)
             print(f"Output:\n\n{output}")
-        elif len(argv) != 3:
+        elif len(argv) == 0:
             user_input = input("Input: ")
             font_list = figlet.getFonts()
             random_font = random.choice(font_list)
             figlet = pyfiglet.Figlet(font = random_font)
             output = figlet.renderText(user_input)
             print(f"Output:\n{output}")
-
+        else:
+            sys.exit
 main()
