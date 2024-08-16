@@ -6,6 +6,8 @@ import random
 def main():
         figlet = pyfiglet.Figlet()
         if len(argv) == 1:
+            if len(argv) == 2:
+                  sys.exit
             user_input = input("Input: ")
             font_list = figlet.getFonts()
             random_font = random.choice(font_list)
@@ -23,8 +25,7 @@ def main():
                 elif argv[1] != "-f":
                     sys.exit
 
-        elif len(argv) == 2:
-              sys.exit
+    
 
 
 
