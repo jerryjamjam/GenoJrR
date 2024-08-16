@@ -7,7 +7,7 @@ def main():
         figlet = pyfiglet.Figlet()
         if len(argv) == 2:
                 sys.exit(1)
-        if argv[1] != "-f" or argv[1] != "--font":
+        if argv[1] != "-f" and argv[1] != "--font":
             sys.exit(1)
         elif len(argv) == 1:
             user_input = input("Input: ")
