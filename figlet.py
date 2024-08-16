@@ -9,7 +9,7 @@ def main():
                 sys.exit(1)
         if argv[1] != "-f" or argv[1] != "--font":
             sys.exit(1)
-        if len(argv) == 1:
+        elif len(argv) == 1:
             user_input = input("Input: ")
             font_list = figlet.getFonts()
             random_font = random.choice(font_list)
