@@ -18,6 +18,8 @@ def main():
             figlet = pyfiglet.Figlet(font = random_font)
             output = figlet.renderText(user_input)
             print(f"Output:\n{output}")
-        else:
+        elif len(argv) == 1:
             sys.exit
+        elif not argv[1].isdigit:
+             sys.exit
 main()
