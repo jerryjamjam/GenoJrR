@@ -5,6 +5,10 @@ import random
 
 def main():
         figlet = pyfiglet.Figlet()
+        if len(argv) == 1:
+            sys.exit
+        if not argv[1].isdigit:
+             sys.exit
         if len(argv) == 3 and (argv[1] == "-f" or argv[1] == "--font"):
             font_name = argv[2]
             figlet = pyfiglet.Figlet(font = font_name)
@@ -18,8 +22,5 @@ def main():
             figlet = pyfiglet.Figlet(font = random_font)
             output = figlet.renderText(user_input)
             print(f"Output:\n{output}")
-        elif len(argv) == 1:
-            sys.exit
-        elif not argv[1].isdigit:
-             sys.exit
+    
 main()
