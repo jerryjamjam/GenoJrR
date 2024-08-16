@@ -14,7 +14,6 @@ def main():
             print(f"Output:\n{output}")
 
         elif len(argv) == 3 and (argv[1] == "-f" or argv[1] == "--font"):
-            if argv[2] == "--font":
                 if argv[1] == "-f":
                     font_name = argv[2]
                     figlet = pyfiglet.Figlet(font = font_name)
