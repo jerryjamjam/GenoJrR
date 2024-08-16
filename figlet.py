@@ -19,8 +19,7 @@ def main():
                 figlet = pyfiglet.Figlet(font = font_name)
                 user_input = input("Input: ")
                 output = figlet.renderText(user_input)
-                if argv[1] not in figlet:
-                    print(f"Output:\n\n{output}")
+                print(f"Output:\n\n{output}")
             elif argv[1] != "-f":
                   sys.exit
 
