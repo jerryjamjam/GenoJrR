@@ -1,7 +1,7 @@
 import inflect
 
 def main():
-    p = inflect.engine()
+    inf_class = inflect.engine()
     names = []
     while True:
         try:
@@ -10,12 +10,7 @@ def main():
                 names.append(name)
         except EOFError:
             break
-        output = p.join(names)
+        output = inf_class.join(names)
     print(f"\nAdieu, adieu, to {output}")
-
-    #prompt the user for names one line at a time until crtl d
-    #assume atleast one name
-    #if 2 names input seperate with and
-    #if 3+ names input then n names with n-1 commas and one 'and' seperating the last name
 
 main()
