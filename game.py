@@ -6,8 +6,10 @@ def main():
             inputseed = int(input("Level: "))
             if inputseed > 0:
                 break
+            else:
+                print("f")
         except ValueError:
-            continue
+            print("f")
 
     random.seed(inputseed)
     random_num = random.randint(1, inputseed)
