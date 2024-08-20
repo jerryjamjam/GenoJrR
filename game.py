@@ -26,6 +26,6 @@ def main():
             if guess > random_num:
                 print("Too large!")
         except ValueError:
-            continue
+            break
 main()
 
