@@ -8,7 +8,7 @@ def main():
                 break
         except ValueError:
             continue
-        
+
     random.seed(inputseed)
     random_num = random.randint(1, inputseed)
 
@@ -17,6 +17,7 @@ def main():
             guess = int(input("Guess: "))
             if guess < 1:
                 continue
+            print(f"seed is {inputseed} and guess is {guess}")
             if guess == random_num:
                 print("Just right!")
                 break
