@@ -8,14 +8,15 @@ def main():
                 break
         except ValueError:
             continue
+        
     random.seed(inputseed)
     random_num = random.randint(1, inputseed)
 
     while True:
         try:
             guess = int(input("Guess: "))
-            if guess > 0:
-                break
+            if guess < 1:
+                continue
             if guess == random_num:
                 print("Just right!")
                 break
