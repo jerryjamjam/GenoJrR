@@ -1,4 +1,5 @@
 import random
+import sys
 
 def main():
     while True:
@@ -17,10 +18,9 @@ def main():
             guess = int(input("Guess: "))
             if guess < 1:
                 continue
-            print(f"seed is {inputseed} and guess is {guess}")
             if guess == random_num:
                 print("Just right!")
-                break
+                sys.exit
             if guess < random_num:
                 print("Too small!")
             if guess > random_num:
