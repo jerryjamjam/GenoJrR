@@ -14,8 +14,8 @@ def main():
     while True:
         try:
             guess = int(input("Guess: "))
-            if guess < 1:
-                continue
+            if guess > 0:
+                break
             if guess == random_num:
                 print("Just right!")
                 break
