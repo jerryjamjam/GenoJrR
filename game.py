@@ -13,12 +13,12 @@ def main():
         guess = int(input("Guess: "))
         if guess < 1:
             continue
+        if guess == random_num:
+            print("Just right!")
+            break
         if guess < random_num:
             print("Too small!")
         if guess > random_num:
             print("Too large!")
-        if guess == random_num:
-            print("Just right!")
-            break
 main()
 
