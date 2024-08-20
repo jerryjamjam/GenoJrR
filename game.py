@@ -3,8 +3,6 @@ import random
 def main():
     while True:
         inputseed = int(input("Level: "))
-        if inputseed is not int:
-            break
         if inputseed > 0:
             break
 
