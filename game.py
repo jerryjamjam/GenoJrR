@@ -16,16 +16,15 @@ def main():
         try:
             guess = int(input("Guess: "))
             if guess < 1:
-                continue
-            if guess == random_num:
+                print("f")
+            elif guess == random_num:
                 print("Just right!")
-                print(f"seed is {inputseed} and guess is {guess}")
                 break
-            if guess < random_num:
+            elif guess < random_num:
                 print("Too small!")
-            if guess > random_num:
+            elif guess > random_num:
                 print("Too large!")
         except ValueError:
-            continue
+            print("f")
 main()
 
