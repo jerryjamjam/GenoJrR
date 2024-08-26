@@ -1,10 +1,10 @@
 import random
 
+
 def main():
     level = get_level()
     pairs = generate_integer(level)
     score = 0
-
     for x, y in pairs:
         problem = f"{x} + {y} = "
         answer = x + y
@@ -20,7 +20,7 @@ def main():
                     print("EEE")
                     attemptcount += 1
             except ValueError:
-                print("f")
+                print("please enter an integer")
         if attemptcount == 3:
             print(f"{problem} {answer}")
 
@@ -34,8 +34,6 @@ def get_level():
                 return level
         except ValueError:
             continue
-
-# generates ten (10) math problems formatted as X + Y =
 def generate_integer(level):
     pairs = []
     while len(pairs) < 10:
@@ -50,6 +48,7 @@ def generate_integer(level):
             randint2 = random.randint(100, 999)
         pairs.append((randint1, randint2))
     return pairs
+
 
 if __name__ == "__main__":
     main()
