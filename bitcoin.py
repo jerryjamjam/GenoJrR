@@ -11,7 +11,7 @@ def main():
         purchase = float(amount)
     except ValueError:
         print("Command-line argument is not a number")
-        sys.exit(1)
+        sys.exit(2)
 
 # Queries the API for the CoinDesk Bitcoin Price Index at\
     response = requests.get("https://api.coindesk.com/v1/bpi/currentprice.json")
