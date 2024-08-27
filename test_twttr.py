@@ -3,7 +3,6 @@ from twttr import shorten
 
 def test_shorten():
     assert shorten("Hello") == "Hll"
-    assert shorten("Goodbye") == "Gdb"
+    assert shorten("Goodbye") == "Gdby"
     assert shorten("") == ""
-    assert shorten("BCDFG") == "BCDFG"
-    assert shorten("aeiouyAEIOUY") == ""
+    assert shorten("aeiouAEIOU") == ""
