@@ -6,4 +6,4 @@ def test_shorten():
     assert shorten("Goodbye") == "Gdb"
     assert shorten("") == ""
     assert shorten("BCDFG") == "BCDFG"
-    assert shorten("aeiouAEIOU") == ""
+    assert shorten("aeiouyAEIOUY") == ""
