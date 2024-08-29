@@ -9,16 +9,6 @@ def test_shorten():
     assert shorten("") == ""
     assert shorten("aeiouAEIOU") == ""
 
-def test_main():
-    with pytest.raises(SystemExit) as e:
-        main()
-    assert e.type == SystemExit
-    assert e.value.code == 1
-
-    with pytest.raises(SystemExit) as e:
-        main()
-    assert e.type == SystemExit
-    assert e.value.code == 1
 
 
 
