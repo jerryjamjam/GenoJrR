@@ -7,7 +7,7 @@ def test_shorten():
     assert shorten("") == ""
     assert shorten("aeiouAEIOU") == ""
     assert shorten("Python3") == "Pythn3"
-    assert shorten("CS50!") == "CS50!"
+    assert shorten("Python!") == "Pythn!"
 
 
 
