@@ -9,6 +9,5 @@ def test_value_nothello():
     assert value("hi") == 20
 
 def test_value_else():
-    with pytest.raises(SystemExit):
-        assert value("test") == 100
+    assert value("test") == 100
 
