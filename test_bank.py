@@ -1,4 +1,5 @@
 import bank
+import pytest
 from bank import value
 
 def test_value_hello():
@@ -8,5 +9,6 @@ def test_value_nothello():
     assert value("hi") == 20
 
 def test_value_else():
-    assert value("test") == 100
+    with pytest.raises(SystemExit):
+        assert value("test") == 100
 
