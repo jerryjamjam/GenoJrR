@@ -17,5 +17,5 @@ def test_is_valid_0indexisalpha():
     assert is_valid("111111") == False
 
 def test_is_valid_numplacement():
-    assert is_valid("123ABC") == False
+    assert is_valid("AB12CD") == False
 
