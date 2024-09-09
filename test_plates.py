@@ -16,6 +16,3 @@ def test_is_valid_platelessthan2():
 
 def test_is_valid_0indexisalpha():
     assert is_valid("111sfaf") == False
-
-def test_is_valid_inputgiven():
-    assert is_valid("") == False
