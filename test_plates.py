@@ -8,7 +8,7 @@ def test_is_valid_plategreater6():
     assert is_valid("aeo1111") == False
 
 def test_is_valid_platelessthan2():
-    assert is_valid("a1") == False
+    assert is_valid("a") == False
 
 def test_is_valid_0indexisalpha():
     assert is_valid("111sfaf") == False
