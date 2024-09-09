@@ -10,8 +10,7 @@ def test_is_valid_platelessthan2():
 
 def test_is_valid_plategreater6():
     assert is_valid("aeo1111") == False
-
-
+    
 def test_is_valid_zerofirst():
     assert is_valid("ABC012") == False
 
