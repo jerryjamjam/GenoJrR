@@ -16,7 +16,7 @@ def test_is_valid_zerofirst():
     assert is_valid("ABC012") == False
 
 def test_is_valid_alnum():
-    assert is_valid("aeo.12") == False
+    assert is_valid("ABC!23") == False
 
 def test_is_valid_plategreater6():
     assert is_valid("aeo1111") == False
