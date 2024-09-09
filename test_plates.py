@@ -2,10 +2,13 @@
 import plates
 from plates import is_valid
 
-def test_is_valid_alnum():
-    assert is_valid("aeo.12") == False
+def test_is_valid():
+    assert is_valid("ABC123") == True
 
-def test_is_valid_1stalnum():
+def test_is_valid_allalpha():
+    assert is_valid("ABCABC") == True
+
+def test_is_valid_alnum():
     assert is_valid("aeo.12") == False
 
 def test_is_valid_plategreater6():
@@ -19,6 +22,3 @@ def test_is_valid_0indexisalpha():
 
 def test_is_valid_numplacement():
     assert is_valid("AB12C3") == False
-
-def test_is_valid_alnum():
-    assert is_valid("ABC123") == True
