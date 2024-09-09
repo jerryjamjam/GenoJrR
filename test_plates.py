@@ -16,3 +16,11 @@ def test_is_valid_alnum():
 def test_is_valid_0indexisalpha():
     assert is_valid("111111") == False
 
+
+
+
+
+
+def test_is_valid_numplacement():
+    assert is_valid("A1B2C3") == False
+
