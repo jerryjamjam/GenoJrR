@@ -6,4 +6,4 @@ def test_convert():
 
 
 def test_gauge():
-    assert gauge("1%") == "E"
+    assert gauge(1) == "E"
