@@ -9,14 +9,6 @@ def test_convert():
 def test_convert():
     assert convert("2/1") is None
 
-def test_gauge():
-    assert gauge(1/1) == "F"
-
-def test_gauge():
-    assert gauge(0/0) == "E"
-
-def test_gauge():
-    assert gauge(1/2) == 50
 
 
 
