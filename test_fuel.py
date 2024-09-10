@@ -1,0 +1,9 @@
+from fuel import convert
+
+def test_convert():
+    assert convert("1/2") == 50
+
+
+
+
+
