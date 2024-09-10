@@ -2,8 +2,12 @@ from fuel import convert, gauge
 
 def test_convert():
     assert convert("1/2") == 50
-    assert convert("0/1") == 0
-
+    try:
+        convert("-1/1")
+    except ValueError:
+        pass  # Test passes if ValueError is raised
+    else:
+        assert False
 
 def test_gauge():
     assert gauge(1) == "E"
