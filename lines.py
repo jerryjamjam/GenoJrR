@@ -16,10 +16,14 @@ def main():
             rows = 0
             tripple = False
             for row in file:
-                if '"""' in row or "'''" in row:
-                    tripple = not tripple
+                if row.lstrip().startswith('"""') or row.lstrip().startswith('"""'):
+                    if row.lstrip().startswith("'''") or row.lstrip().startswith("'''"):
+                        tripple = not tripple
                 if row.lstrip() and not row.lstrip().startswith("#") and not tripple:
                     rows += 1
+                    print(rows)
+                    print(row, end="")
+                    print(tripple)
             print(rows, end="")
     except FileNotFoundError:
         print("File does not exist")
