@@ -1,5 +1,4 @@
 import sys
-import csv
 
 def main():
     if len(sys.argv) < 2:
@@ -15,12 +14,18 @@ def main():
     try:
         with open(sys.argv[1]) as file:
             rows = 0
+            tripple = False
             for row in file:
+                if '"""' in row or "'''" in row:
+                    tripple = not tripple
                 if row.lstrip() and not row.startswith("#"):
                     rows += 1
             print(rows)
     except FileNotFoundError:
         print("File does not exist")
         sys.exit(1)
+if __name__ == "__main__":
+    main()
 
-main()
+
+
