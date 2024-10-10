@@ -3,10 +3,11 @@ import csv
 
 with open(sys.argv) as file:
     reader = csv.DictReader(file)
+    rows = 0
     for row in reader:
         if row and not row.startswith("#"):
-            row += 1
-            print(row)
+            rows += 1
+            print(rows)
 
 if len(sys.argv) <= 2:
     print("Too few command-line arguments")
