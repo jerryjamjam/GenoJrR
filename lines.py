@@ -16,10 +16,6 @@ def main():
             rows = 0
             tripple = False
             for row in file:
-                #stripped_row = row.lstrip()
-                #the two parenthesis are used to create a tuple which allows startswith to check if string starts with any elements in the tuple
-                #if stripped_row.startswith(("'''", '"""')):
-                #the two lines below were what i originally wrote.
                 if row.lstrip().startswith('"""') or row.lstrip().startswith('"""'):
                     if row.lstrip().startswith("'''") or row.lstrip().startswith("'''"):
                         tripple = not tripple
