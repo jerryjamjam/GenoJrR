@@ -18,7 +18,7 @@ def main():
             for row in file:
                 if '"""' in row or "'''" in row:
                     tripple = not tripple
-                if row.lstrip() and not row.startswith("#"):
+                if row.lstrip() and not row.lstrip().startswith("#") and not tripple:
                     rows += 1
             print(rows, end="")
     except FileNotFoundError:
