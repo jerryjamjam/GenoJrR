@@ -2,9 +2,7 @@ import sys
 import csv
 
 def main():
-    if not sys.argv[1].endswith(".py"):
-        print("Not a Python file")
-        sys.exit(1)
+
     if len(sys.argv) < 2:
         print("Too few command-line arguments")
         sys.exit(1)
@@ -14,7 +12,10 @@ def main():
     if FileNotFoundError:
         print("File does not exist")
         sys.exit(1)
-
+    if not sys.argv[1].endswith(".py"):
+        print("Not a Python file")
+        sys.exit(1)
+        
 with open(sys.argv[1]) as file:
     rows = 0
     for row in file:
