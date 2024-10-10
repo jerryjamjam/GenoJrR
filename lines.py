@@ -20,7 +20,7 @@ def main():
                     tripple = not tripple
                 if row.lstrip() and not row.startswith("#"):
                     rows += 1
-            print(rows)
+            print(rows, end="")
     except FileNotFoundError:
         print("File does not exist")
         sys.exit(1)
