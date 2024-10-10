@@ -21,9 +21,6 @@ def main():
                         tripple = not tripple
                 if row.lstrip() and not row.lstrip().startswith("#") and not tripple:
                     rows += 1
-                    print(rows)
-                    print(row, end="")
-                    print(tripple)
             print(rows, end="")
     except FileNotFoundError:
         print("File does not exist")
