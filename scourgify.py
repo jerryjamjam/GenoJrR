@@ -16,10 +16,11 @@ def main():
         with open(sys.argv[1]) as file:
             new_rows = []
             reader = csv.reader(file)
+            next(reader)
             for row in reader:
                  name = row[0]
                  house = row[1]
-                 first, last = name.strip().split(",")
+                 first, last = name.strip().split(", ")
                  new_row = {"first": first, "last": last, "house": house}
                  new_rows.append(new_row)
     except FileNotFoundError:
@@ -32,7 +33,7 @@ def main():
             writer.writeheader()
         for row in new_rows:
             writer.writerow(row)
-            
+
 if __name__ == "__main__":
     main()
 
