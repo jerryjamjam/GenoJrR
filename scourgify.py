@@ -21,7 +21,7 @@ def main():
                  name = row[0]
                  house = row[1]
                  first, last = name.strip().split(", ")
-                 new_row = {"first": first, "last": last, "house": house}
+                 new_row = {"last": last, "first": first, "house": house}
                  new_rows.append(new_row)
     except FileNotFoundError:
         print(f"Could not read {sys.argv[1]}")
