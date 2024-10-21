@@ -28,7 +28,7 @@ def main():
         sys.exit(1)
 
     with open(sys.argv[2], 'w', newline= '') as newfile:
-        writer = csv.DictWriter(newfile, fieldnames = ["first", "last", "house"])
+        writer = csv.DictWriter(newfile, fieldnames = ["first", "last", "house"], quoting=csv.QUOTE_ALL)
         if newfile.tell() == 0:
             writer.writeheader()
         for row in new_rows:
