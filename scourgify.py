@@ -20,7 +20,7 @@ def main():
             for row in reader:
                  name = row[0]
                  house = row[1]
-                 first, last = name.strip().split(", ")
+                 last, first = name.strip().split(", ")
                  new_row = {"last": last, "first": first, "house": house}
                  new_rows.append(new_row)
     except FileNotFoundError:
