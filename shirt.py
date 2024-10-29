@@ -12,10 +12,10 @@ def main():
     if not sys.argv[1].endswith(".jpg") or not sys.argv[2].endswith("jpg"):
         print("Invalid output")
         sys.exit(1)
-    point = sys.argv[1]
-    index = point.rfind('.')
-    domain = point[index+1:]
-
+    if sys.argv[1].split(".")[-1] != sys.argv[2].split(".")[-1]:
+        print("Input and output have different extensions")
+        sys.exit(1)
+    
 
     try:
         print("hi")
@@ -27,6 +27,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-
-
-
