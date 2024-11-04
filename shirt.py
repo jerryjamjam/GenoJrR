@@ -19,11 +19,11 @@ def main():
     try:
         with Image.open("shirt.png") as img:
             with Image.open(sys.argv[1]) as img2:
-                resizedimg = img.resize((1100, 1500), Image.Resampling.LANCZOS)
+                resizedimg = img.resize((1300, 1600), Image.Resampling.LANCZOS)
                 x = (img2.width - resizedimg.width) // 2
-                y = int((img2.height - resizedimg.height) // 2 - 75)
-                img2.paste(resizedimg, (x,y), resizedimg)
-                crop = (0, 0, resizedimg.width, resizedimg.height - 23)
+                y = int((img2.height - resizedimg.height) // 2)
+                img2.paste(resizedimg, (x,y - 100), resizedimg)
+                crop = (0, 0, resizedimg.width, resizedimg.height - 100)
                 croppedimg2 = img2.crop(crop)
                 croppedimg2.save(sys.argv[2])
 
