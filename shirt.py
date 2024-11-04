@@ -21,7 +21,7 @@ def main():
             with Image.open(sys.argv[1]) as img2:
                 resizedimg = img.resize((1100, 1500), Image.Resampling.LANCZOS)
                 x = (img2.width - resizedimg.width) // 2
-                y = int((img2.height - resizedimg.height) // 10)
+                y = int((img2.height - resizedimg.height) // 2 - 75)
                 img2.paste(resizedimg, (x,y), resizedimg)
                 box = (0, 0, resizedimg.width, resizedimg.height - 2)
                 croppedimg2 = img2.crop(box)
