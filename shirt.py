@@ -22,8 +22,8 @@ def main():
                 resizedimg = img.resize((1200, 1600), Image.Resampling.NEAREST)
                 x = (img2.width - resizedimg.width) // 2
                 y = int((img2.height - resizedimg.height) // 2)
-                img2.paste(resizedimg, (x,y - 100), resizedimg)
-                crop = (0, 0, resizedimg.width, resizedimg.height - 100)
+                img2.paste(resizedimg, (x,y - 150), resizedimg)
+                crop = (0, 0, resizedimg.width, resizedimg.height - 150)
                 croppedimg2 = img2.crop(crop)
                 croppedimg2.save(sys.argv[2])
 
