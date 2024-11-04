@@ -23,8 +23,8 @@ def main():
                 x = (img2.width - resizedimg.width) // 2
                 y = int((img2.height - resizedimg.height) // 2 - 75)
                 img2.paste(resizedimg, (x,y), resizedimg)
-                box = (0, 0, resizedimg.width, resizedimg.height - 2)
-                croppedimg2 = img2.crop(box)
+                crop = (0, 0, resizedimg.width, resizedimg.height - 23)
+                croppedimg2 = img2.crop(crop)
                 croppedimg2.save(sys.argv[2])
 
     except FileNotFoundError:
