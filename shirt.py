@@ -1,4 +1,4 @@
-import csv
+from PIL import Image
 import sys
 import string
 
@@ -15,15 +15,21 @@ def main():
     if sys.argv[1].split(".")[-1] != sys.argv[2].split(".")[-1]:
         print("Input and output have different extensions")
         sys.exit(1)
-    
 
     try:
-        print("hi")
+        with Image.open("shirt.png") as img:
+            with Image.open(sys.argv[1]) as img2:
+                resizedimg = img.resize((1100, 1500), Image.Resampling.LANCZOS)
+                x = (img2.width - resizedimg.width) // 2
+                y = int((img2.height - resizedimg.height) // 10)
+                img2.paste(resizedimg, (x,y), resizedimg)
+                box = (0, 0, resizedimg.width, resizedimg.height - 5)
+                croppedimg2 = img2.crop(box)
+                croppedimg2.save(sys.argv[2])
+
     except FileNotFoundError:
         print("Input does not exist")
         sys.exit(1)
-
-
 
 if __name__ == "__main__":
     main()
