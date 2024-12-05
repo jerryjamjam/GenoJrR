@@ -6,3 +6,6 @@ def test_validate_valid():
 
 def test_validate_invalid():
     assert validate("260.0.0.0") == False
+
+def test_validate_nope():
+    assert validate(1) == True
