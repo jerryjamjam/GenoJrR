@@ -7,12 +7,11 @@ def parse(html):
     url_match = re.search(r'src="([^"]+)"', html)
     if url_match:
         url = url_match.group(1)
-        if pattern := re.search(r"(https?://)(?:www\.)?(youtu)(be)\.com/embed/(.+)", url):
-            sharable = pattern.group(1) + pattern.group(2) + "." + pattern.group(3) + pattern.group(4)
+        if pattern := re.search(r"(https?://)(?:www\.)?(youtu)(be)\.com(/)embed/(.+)", url):
+            sharable = pattern.group(1) + pattern.group(2) + "." + pattern.group(3) + pattern.group(4) + pattern.group(5)
             return f"{sharable}"
 
 if __name__ == "__main__":
     main()
-
 
 
