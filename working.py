@@ -35,7 +35,6 @@ def extract(hrs):
             addon2 = ":00"
         else:
             addon2 = extracted_time.group(5)
-        print(f"{time1}, {time2}, {part1}, {part2}, {addon1}, {addon2}")
         return time1, time2, part1, part2, addon1, addon2
     else:
         print("No match")
