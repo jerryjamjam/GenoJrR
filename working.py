@@ -13,7 +13,6 @@ def main():
         if converted_times is None:
             raise ValueError
 
-
         concat = concatinate(*converted_times, addon1, addon2, connect1, connect2)
         if concat is None:
             raise ValueError
@@ -50,6 +49,7 @@ def extract(hrs):
             sys.exit(1)
         return time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
+        raise ValueError
         return None
 
 def convert(time1, time2, part1, part2):
