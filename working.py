@@ -1,4 +1,5 @@
 import re
+import sys
 
 def main():
     try:
@@ -16,8 +17,8 @@ def main():
         concat = concatinate(*converted_times, addon1, addon2)
         if concat is None:
             raise ValueError("Invalid format")
-        if "TO" not in concat:
-            raise ValueError("Why!?")
+        if "to" not in concat:
+            sys.exit(1)
 
         print(concat)
     except ValueError:
