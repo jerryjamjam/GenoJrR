@@ -45,7 +45,6 @@ def extract(hrs):
         if int(addon1) >= 60:
             print("ValueError")
             sys.exit(1)
-        sys.exit(1)
         if int(addon2) >= 60:
             print("ValueError")
             sys.exit(1)
