@@ -51,10 +51,10 @@ def convert(time1, time2, part1, part2):
         converted_time2 = time2 if time2 != "12" else "00"
     elif part2 == "PM":
         converted_time2 = time2 if time2 == "12" else str(int(time2)+12)
-    if len(time1) == 1:
-        time1 = "0" + time1
-    if len(time2) == 1:
-        time2 = "0" + time2
+    if len(converted_time1) == 1:
+        converted_time1 = "0" + converted_time1
+    if len(converted_time2) == 1:
+        converted_time2 = "0" + converted_time2
 
     return converted_time1, converted_time2
 
