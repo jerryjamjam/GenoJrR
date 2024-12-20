@@ -50,7 +50,7 @@ def convert(time1, time2, part1, part2):
     if part2 == "AM":
         converted_time2 = time2 if time2 != "12" else "00"
     elif part2 == "PM":
-        converted_time2 = time2 if time2 == "12" else str(int(time1)+12)
+        converted_time2 = time2 if time2 == "12" else str(int(time2)+12)
 
     return converted_time1, converted_time2
 
