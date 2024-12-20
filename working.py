@@ -22,7 +22,7 @@ def main():
         print("ValueError")
 
 def extract(hrs):
-    if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s?(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s?(AM|PM)", hrs, re.IGNORECASE):
+    if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s(AM|PM)", hrs, re.IGNORECASE):
         time1 = extracted_time.group(1)
         time2 = extracted_time.group(5)
         part1 = extracted_time.group(4)
@@ -49,7 +49,6 @@ def extract(hrs):
             sys.exit(1)
         return time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
-        raise ValueError
         return None
 
 def convert(time1, time2, part1, part2):
