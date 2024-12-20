@@ -19,6 +19,7 @@ def main():
 
         print(concat)
     except ValueError:
+        print("ValueError")
         sys.exit(1)
 
 def extract(hrs):
