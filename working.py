@@ -6,45 +6,48 @@ def main():
         hrs = input("Hours? ").upper()
         extracted_tuple = extract(hrs)
         if extracted_tuple is None:
-            raise ValueError("Invalid format")
+            raise ValueError
 
-        time1, time2, part1, part2, addon1, addon2 = extracted_tuple
-        if addon1 >= 60:
-            raise ValueError("cant be over 59")
-        if addon2 >= 60:
-            raise ValueError("cant be over 59")
+        time1, time2, part1, part2, addon1, addon2, connect1, connect2 = extracted_tuple
         converted_times = convert(time1, time2, part1, part2)
         if converted_times is None:
-            raise ValueError("Invalid format")
+            raise ValueError
 
 
-        concat = concatinate(*converted_times, addon1, addon2)
+        concat = concatinate(*converted_times, addon1, addon2, connect1, connect2)
         if concat is None:
-            raise ValueError("Invalid format")
-        if "to" not in concat:
-            sys.exit(1)
+            raise ValueError
 
         print(concat)
     except ValueError:
         print("ValueError")
 
 def extract(hrs):
-    if extracted_time := re.search(r"(\d{1,2})(:\d{2})?\s?(AM|PM)\s+to\s+(\d{1,2})(:\d{2})?\s?(AM|PM)", hrs, re.IGNORECASE):
+    if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s?(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s?(AM|PM)", hrs, re.IGNORECASE):
         time1 = extracted_time.group(1)
-        time2 = extracted_time.group(4)
-        part1 = extracted_time.group(3)
-        part2 = extracted_time.group(6)
-        if extracted_time.group(2) == None:
-            addon1 = ":00"
+        time2 = extracted_time.group(5)
+        part1 = extracted_time.group(4)
+        part2 = extracted_time.group(8)
+        connect1 = extracted_time.group(2)
+        connect2 = extracted_time.group(6)
+        if connect1 == None:
+            connect1 = ":"
+        if connect2 == None:
+            connect2 = ":"
+        if extracted_time.group(3) == None:
+            addon1 = "00"
         else:
-            addon1 = extracted_time.group(2)
-        if extracted_time.group(5) == None:
-            addon2 = ":00"
+            addon1 = extracted_time.group(3)
+        if extracted_time.group(7) == None:
+            addon2 = "00"
         else:
-            addon2 = extracted_time.group(5)
-        return time1, time2, part1, part2, addon1, addon2
+            addon2 = extracted_time.group(7)
+        if int(addon1) >= 60:
+            raise ValueError
+        if int(addon2) >= 60:
+            raise ValueError
+        return time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
-        print("No match")
         return None
 
 def convert(time1, time2, part1, part2):
@@ -62,11 +65,10 @@ def convert(time1, time2, part1, part2):
         converted_time1 = "0" + converted_time1
     if len(converted_time2) == 1:
         converted_time2 = "0" + converted_time2
-
     return converted_time1, converted_time2
 
-def concatinate(converted_time1, converted_time2, addon1, addon2):
-    concat = converted_time1 + addon1 + " " + "to" + " " + converted_time2 + addon2
+def concatinate(converted_time1, converted_time2, addon1, addon2, connect1, connect2):
+    concat = converted_time1 + connect1 + addon1 + " " + "to" + " " + converted_time2 + connect2 + addon2
     return concat
 
 if __name__ == "__main__":
