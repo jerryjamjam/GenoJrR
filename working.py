@@ -16,7 +16,7 @@ def main():
         concat = concatinate(*converted_times, addon1, addon2)
         if concat is None:
             raise ValueError("Invalid format")
-        if "to" not in concat:
+        if "TO" not in concat:
             raise ValueError("Why!?")
 
         print(concat)
