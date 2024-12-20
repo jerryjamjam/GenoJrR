@@ -9,6 +9,10 @@ def main():
             raise ValueError("Invalid format")
 
         time1, time2, part1, part2, addon1, addon2 = extracted_tuple
+        if addon1 >= 60:
+            raise ValueError("cant be over 59")
+        if addon2 >= 60:
+            raise ValueError("cant be over 59")
         converted_times = convert(time1, time2, part1, part2)
         if converted_times is None:
             raise ValueError("Invalid format")
