@@ -70,8 +70,18 @@ def convert(time1, time2, part1, part2):
     return converted_time1, converted_time2
 
 def concatinate(converted_time1, converted_time2, addon1, addon2, connect1, connect2):
-    concat = converted_time1 + connect1 + addon1 + " " + "to" + " " + converted_time2 + connect2 + addon2
+    concat = f"{converted_time1} + {connect1} + {addon1} to {converted_time2} + {connect2} + {addon2}"
     return concat
 
 if __name__ == "__main__":
     main()
+
+
+extracted_tuple = ("9", "5", "AM", "PM", "00", "00", ":", ":")
+
+time1, rest1, *_, middle, rest2, connect2 = extracted_tuple
+print("Time 1:", time1)   # "9"
+print("Middle:", middle)  # "00"
+print("Rest 1:", rest1)   # "5"
+print("Rest 2:", rest2)   # "00"
+print("Connect 2:", connect2)  # ":"
