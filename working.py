@@ -70,7 +70,7 @@ def convert(time1, time2, part1, part2):
     return converted_time1, converted_time2
 
 def concatinate(converted_time1, converted_time2, addon1, addon2, connect1, connect2):
-    concat = f"{converted_time1} + {connect1} + {addon1} to {converted_time2} + {connect2} + {addon2}"
+    concat = f"{converted_time1}{connect1}{addon1} to {converted_time2}{connect2}{addon2}"
     return concat
 
 if __name__ == "__main__":
