@@ -8,12 +8,12 @@ def main():
         if extracted_tuple is None:
             raise ValueError
 
-        time1, time2, part1, part2, addon1, addon2, connect1, connect2 = extracted_tuple
+        midto, time1, time2, part1, part2, addon1, addon2, connect1, connect2 = extracted_tuple
         converted_times = convert(time1, time2, part1, part2)
         if converted_times is None:
             raise ValueError
 
-        concat = concatinate(*converted_times, addon1, addon2, connect1, connect2)
+        concat = concatinate(*converted_times, addon1, addon2, connect1, connect2, midto)
         if concat is None:
             raise ValueError
 
@@ -23,13 +23,14 @@ def main():
         sys.exit(1)
 
 def extract(hrs):
-    if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s(AM|PM)", hrs, re.IGNORECASE):
+    if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s(AM|PM)(\s+to\s+)(\d{1,2})(:)?(\d{2})?\s(AM|PM)", hrs, re.IGNORECASE):
+        midto = extracted_time.group(5)
         time1 = extracted_time.group(1)
-        time2 = extracted_time.group(5)
+        time2 = extracted_time.group(6)
         part1 = extracted_time.group(4)
-        part2 = extracted_time.group(8)
+        part2 = extracted_time.group(9)
         connect1 = extracted_time.group(2)
-        connect2 = extracted_time.group(6)
+        connect2 = extracted_time.group(7)
         if connect1 == None:
             connect1 = ":"
         if connect2 == None:
@@ -38,17 +39,17 @@ def extract(hrs):
             addon1 = "00"
         else:
             addon1 = extracted_time.group(3)
-        if extracted_time.group(7) == None:
+        if extracted_time.group(8) == None:
             addon2 = "00"
         else:
-            addon2 = extracted_time.group(7)
+            addon2 = extracted_time.group(8)
         if int(addon1) >= 60:
             print("ValueError")
             sys.exit(1)
         if int(addon2) >= 60:
             print("ValueError")
             sys.exit(1)
-        return time1, time2, part1, part2, addon1, addon2, connect1, connect2
+        return midto, time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
         return None
 
@@ -69,8 +70,8 @@ def convert(time1, time2, part1, part2):
         converted_time2 = "0" + converted_time2
     return converted_time1, converted_time2
 
-def concatinate(converted_time1, converted_time2, addon1, addon2, connect1, connect2):
-    concat = f"{converted_time1}{connect1}{addon1} to {converted_time2}{connect2}{addon2}"
+def concatinate(midto, converted_time1, converted_time2, addon1, addon2, connect1, connect2):
+    concat = f"{converted_time1}{connect1}{addon1}{midto}{converted_time2}{connect2}{addon2}"
     return concat
 
 if __name__ == "__main__":
