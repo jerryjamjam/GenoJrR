@@ -10,5 +10,5 @@ def test_main_output(monkeypatch, capfd):
 
 def test_main_to():
     with pytest.raises(ValueError):
-        main()
+        main("9 AM 5 PM")
 
