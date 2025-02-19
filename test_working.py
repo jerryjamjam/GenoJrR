@@ -8,4 +8,7 @@ def test_main_output(monkeypatch, capfd):
     out, err = capfd.readouterr()
     assert out.strip() == "20:00 to 08:00"
 
+def test_main_to():
+    with pytest.raises(ValueError):
+        main()
 
