@@ -10,7 +10,7 @@ def test_main_output(monkeypatch, capfd):
     assert out.strip() == "20:00 to 08:00"
 
 def test_main_to(monkeypatch):
-    monkeypatch.setattr('builtins.input', lambda _: "8 AM to 5 PM")
+    monkeypatch.setattr("builtins.input", lambda _: "8 AM to 5 PM")
     with pytest.raises(SystemExit):
         main()
 
