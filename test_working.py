@@ -11,6 +11,6 @@ def test_main_output(monkeypatch, capfd):
 
 def test_main_to(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "8 AM to 5 PM")
-    with pytest.raises(SystemExit):
+    with pytest.raises(ValueError):
         main()
 
