@@ -2,25 +2,25 @@ import re
 import sys
 
 def main():
-    try:
         hrs = input("Hours? ").upper()
         extracted_tuple = extract(hrs)
         if extracted_tuple is None:
-            raise ValueError
+            print("ValueError")
+            sys.exit(1)
 
         time1, time2, part1, part2, addon1, addon2, connect1, connect2 = extracted_tuple
         converted_times = convert(time1, time2, part1, part2)
         if converted_times is None:
-            raise ValueError
+            print("ValueError")
+            sys.exit(1)
 
         concat = concatinate(*converted_times, addon1, addon2, connect1, connect2)
         if concat is None:
-            raise ValueError
+            print("ValueError")
+            sys.exit(1)
 
         print(concat)
-    except ValueError:
-        print("ValueError")
-        sys.exit(1)
+        sys.exit(0)
 
 def extract(hrs):
     if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s(AM|PM)", hrs, re.IGNORECASE):
