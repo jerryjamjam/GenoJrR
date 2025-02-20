@@ -18,3 +18,5 @@ def test_main_range(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "13 AM 13 PM")
     with pytest.raises(ValueError):
         main()
+
+

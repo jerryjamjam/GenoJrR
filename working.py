@@ -48,21 +48,17 @@ def extract(hrs):
         if int(addon2) >= 60:
             print("ValueError")
             sys.exit(1)
+        if int(time1) > 12 or int(time2) > 12:
+            raise ValueError
+        if int(addon1) > 12 or int(addon2) > 59:
+            raise ValueError
         return time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
         return None
 
 def convert(time1, time2, part1, part2):
-    converted_time1 = None
-    converted_time2 = None
-    if part1 == "AM":
-        converted_time1 = time1 if time1 != "12" else "00"
-    elif part1 == "PM":
-        converted_time1 = time1 if time1 == "12" else str(int(time1)+12)
-    if part2 == "AM":
-        converted_time2 = time2 if time2 != "12" else "00"
-    elif part2 == "PM":
-        converted_time2 = time2 if time2 == "12" else str(int(time2)+12)
+    converted_time1 = str(int(time1) +12) if part1 == "PM" else time1
+    converted_time2 = str(int(time2) +12) if part2 == "PM" else time1
     if len(converted_time1) == 1:
         converted_time1 = "0" + converted_time1
     if len(converted_time2) == 1:
