@@ -42,12 +42,10 @@ def extract(hrs):
             addon2 = "00"
         else:
             addon2 = extracted_time.group(7)
-        if int(time1) >= 13 or int(time2) >= 13:
-            print("ValueError")
-            sys.exit(1)
+        if int(time1) >= 12 or int(time2) >= 12:
+            raise ValueError
         if int(addon1) >= 60 or int(addon2) >= 60:
-            print("ValueError")
-            sys.exit(1)
+            raise ValueError
         return time1, time2, part1, part2, addon1, addon2, connect1, connect2
     else:
         return None
