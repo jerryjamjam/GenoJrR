@@ -20,13 +20,3 @@ def test_main_range(monkeypatch):
         main()
 
 
-    converted_time1 = None
-    converted_time2 = None
-    if part1 == "AM":
-        converted_time1 = time1 if time1 != "12" else "00"
-    elif part1 == "PM":
-        converted_time1 = time1 if time1 == "12" else str(int(time1)+12)
-    if part2 == "AM":
-        converted_time2 = time2 if time2 != "12" else "00"
-    elif part2 == "PM":
-        converted_time2 = time2 if time2 == "12" else str(int(time2)+12)
