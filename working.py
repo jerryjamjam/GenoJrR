@@ -42,7 +42,7 @@ def extract(hrs):
             addon2 = "00"
         else:
             addon2 = extracted_time.group(7)
-        if int(time1) >= 12 or int(time2) >= 12:
+        if int(time1) >= 13 or int(time2) >= 13:
             raise ValueError
         if int(addon1) >= 60 or int(addon2) >= 60:
             raise ValueError
