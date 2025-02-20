@@ -16,6 +16,6 @@ def test_main_to(monkeypatch):
 
 def test_main_range(monkeypatch):
     monkeypatch.setattr("builtins.input", lambda _: "13 AM 13 PM")
-    with pytest.raises(SystemExit) as excinfo:
+    with pytest.raises(ValueError):
         main()
-    assert excinfo.value.code == 1
+
