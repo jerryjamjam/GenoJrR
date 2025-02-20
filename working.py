@@ -2,6 +2,7 @@ import re
 import sys
 
 def main():
+    try:
         hrs = input("Hours? ").upper()
         extracted_tuple = extract(hrs)
         if extracted_tuple is None:
@@ -17,7 +18,8 @@ def main():
             raise ValueError
 
         print(concat)
-
+    except ValueError:
+        sys.exit(1)
 
 def extract(hrs):
     if extracted_time := re.search(r"(\d{1,2})(:)?(\d{2})?\s(AM|PM)\s+to\s+(\d{1,2})(:)?(\d{2})?\s(AM|PM)", hrs, re.IGNORECASE):
