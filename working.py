@@ -57,8 +57,8 @@ def extract(hrs):
         return None
 
 def convert(time1, time2, part1, part2):
-    converted_time1 = "00" if part1 == "AM" and time1 == "12" else str(int(time1))
-    converted_time2 = "00" if part2 == "AM" and time2 == "12" else str(int(time2))
+    converted_time1 = "00" if part1 == "AM" and time1 == "12" else time1 if part1 == "PM" and time1 == "12" else str(int(time1) +12) if part1 == "PM" else time1
+    converted_time2 = "00" if part2 == "AM" and time2 == "12" else time2 if part2 == "PM" and time1 == "12" else str(int(time2) +12) if part2 == "PM" else time2
     if len(converted_time1) == 1:
         converted_time1 = "0" + converted_time1
     if len(converted_time2) == 1:
