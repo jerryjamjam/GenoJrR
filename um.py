@@ -9,7 +9,7 @@ def main():
     print(number_of_ums)
 
 def count(input_text):
-    matches = re.findall(r"\d|\bum\b|\d", input_text)
+    matches = re.findall(r"(\d|\bum\b|\d)", input_text)
     number_of_ums = len(matches)
     return number_of_ums
 
