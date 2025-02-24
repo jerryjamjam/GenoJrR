@@ -3,7 +3,10 @@ from validator_collection import validators, checkers, errors
 def main():
     user_email = input("What's your email? ")
     email_address = validate(user_email)
-    print(email_address)
+    if email_address == None:
+        print("Invalid")
+    else:
+        print("Valid")
 
 def validate(user_email):
     try:
