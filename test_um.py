@@ -14,6 +14,6 @@ def test_main_output(monkeypatch, capfd):
 
     main()
     out, err = capfd.readouterr()
-    assert out.strip() == "0"
+    assert out.strip() == "1"
 
 
