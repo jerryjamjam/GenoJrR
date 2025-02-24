@@ -9,7 +9,7 @@ def main():
     print(number_of_ums)
 
 def count(input_text):
-    matches = re.findall(r"um", input_text, re.IGNORECASE)
+    matches = re.findall(r"\bum\b", input_text, re.IGNORECASE)
     number_of_ums = len(matches)
     return number_of_ums
 
