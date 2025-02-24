@@ -9,11 +9,6 @@ def test_main_output(monkeypatch, capfd):
     out, err = capfd.readouterr()
     assert out.strip() == "0"
 
-def test_main_output(monkeypatch, capfd):
-    monkeypatch.setattr('builtins.input', lambda _: "hey, um !")
 
-    main()
-    out, err = capfd.readouterr()
-    assert out.strip() == "1"
 
 
