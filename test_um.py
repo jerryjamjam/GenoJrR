@@ -11,6 +11,7 @@ def test_main_output(monkeypatch, capfd):
     assert out.strip() == "0"
 
 def test_count():
-    assert count("Um") == 0
+    assert count("Um") == 1
+    
 
 
