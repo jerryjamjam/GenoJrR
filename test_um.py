@@ -1,6 +1,7 @@
 import pytest
 import sys
 from um import main
+from um import count
 
 def test_main_output(monkeypatch, capfd):
     monkeypatch.setattr('builtins.input', lambda _: "hey, ummm")
@@ -9,6 +10,7 @@ def test_main_output(monkeypatch, capfd):
     out, err = capfd.readouterr()
     assert out.strip() == "0"
 
-
+def test_count():
+    assert count(" um ") == 1
 
 
