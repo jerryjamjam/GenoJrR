@@ -6,7 +6,7 @@ def main():
     birth_date, today = get_dates()
     mins_lived = birth_date_conversion(birth_date, today)
     words = word_conversion(mins_lived)
-    print(words)
+    print(f"{words} minutes")
 
 def get_dates():
     while True:
@@ -14,7 +14,7 @@ def get_dates():
         try:
             birth_date = datetime.strptime(user_input1, "%Y-%m-%d")
             birth_date = birth_date.date()
-            today = date(2001, 1, 1)
+            today = date(2000, 1, 1)
             return birth_date, today
         except ValueError:
             print("please use Y-M-D format")
