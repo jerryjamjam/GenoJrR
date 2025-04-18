@@ -10,11 +10,11 @@ def main():
 
 def get_dates():
     while True:
-        user_input = input("What is your birthday? ")
+        user_input1 = input("What is your birthday? ")
         try:
-            birth_date = datetime.strptime(user_input, "%Y-%m-%d")
+            birth_date = datetime.strptime(user_input1, "%Y-%m-%d")
             birth_date = birth_date.date()
-            today = date.today()
+            today = date(2001, 1, 1)
             return birth_date, today
         except ValueError:
             print("please use Y-M-D format")
