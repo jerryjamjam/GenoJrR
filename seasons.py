@@ -1,4 +1,4 @@
-from datetime import datetime, date
+import datetime
 import num2words
 import sys
 
@@ -12,9 +12,9 @@ def get_dates():
     while True:
         user_input1 = input("What is your birthday? ")
         try:
-            birth_date = datetime.strptime(user_input1, "%Y-%m-%d")
-            birth_date = birth_date.date()
-            today = date.today()
+            birth_date = datetime.datetime.strptime(user_input1, "%Y-%m-%d")
+            birth_date = datetime.birth_date.date()
+            today = datetime.date.today()
             return birth_date, today
         except ValueError:
             print("please use YMD xxxx-xx-xx format")
