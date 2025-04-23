@@ -1,0 +1,36 @@
+from datetime import datetime, date
+import num2words
+import sys
+
+def main():
+    birth_date, today = get_dates()
+    mins_lived = birth_date_conversion(birth_date, today)
+    words = word_conversion(mins_lived)
+    print(f"{words} minutes")
+
+def get_dates():
+    while True:
+        user_input1 = input("What is your birthday? ")
+        try:
+            birth_date = datetime.strptime(user_input1, "%Y-%m-%d")
+            birth_date = birth_date.date()
+            today = date(2000, 1, 1)
+            return birth_date, today
+        except ValueError:
+            print("please use YMD xxxx-xx-xx format")
+            sys.exit()
+
+def birth_date_conversion(birth_date, today):
+    timedelta = today - birth_date
+    seconds_lived = timedelta.total_seconds()
+    mins_lived = seconds_lived / 60
+    return mins_lived
+
+def word_conversion(mins_lived):
+    mins_lived = int(mins_lived)
+    words = num2words.num2words(mins_lived)
+    return words
+
+if __name__=="__main__":
+    main()
+
