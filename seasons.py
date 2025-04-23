@@ -13,6 +13,7 @@ def get_dates():
         user_input1 = input("What is your birthday? ")
         try:
             birth_date = datetime.datetime.strptime(user_input1, "%Y-%m-%d")
+            birth_date = birth_date.date()
             today = datetime.date.today()
             return birth_date, today
         except ValueError:
