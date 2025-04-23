@@ -17,7 +17,7 @@ def get_dates():
             today = date(2000, 1, 1)
             return birth_date, today
         except ValueError:
-            print("please use Y-M-D format")
+            print("please use YMD xxxx-xx-xx format")
             sys.exit()
 
 def birth_date_conversion(birth_date, today):
