@@ -14,7 +14,7 @@ def get_dates():
         try:
             birth_date = datetime.strptime(user_input1, "%Y-%m-%d")
             birth_date = birth_date.date()
-            today = date(2000, 1, 1)
+            today = date.today()
             return birth_date, today
         except ValueError:
             print("please use YMD xxxx-xx-xx format")
