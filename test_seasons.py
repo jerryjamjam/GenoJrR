@@ -1,5 +1,4 @@
 import pytest
-import sys
 from seasons import birth_date_conversion, word_conversion
 from datetime import date
 
@@ -13,4 +12,4 @@ def test_birth_date_conversion():
 word = 525600
 def test_word_conversion():
     word = word_conversion(525600)
-    assert word == "five hundred and twenty-five thousand, six hundred"
+    assert word == "Five hundred twenty-five thousand, six hundred"
