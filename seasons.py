@@ -28,7 +28,8 @@ def birth_date_conversion(birth_date, today):
 def word_conversion(mins_lived):
     mins_lived = int(mins_lived)
     words = num2words.num2words(mins_lived)
-    return words.capitalize()
+    new_words = words.replace(" and", "")
+    return new_words.capitalize()
 
 if __name__=="__main__":
     main()
