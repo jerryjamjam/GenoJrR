@@ -30,7 +30,7 @@ def word_conversion(mins_lived):
     words = inflect.engine()
     words = words.number_to_words(mins_lived)
     new_words = words.replace(" and", "")
-    return new_words
+    return new_words.capitalize()
 
 if __name__=="__main__":
     main()
