@@ -18,6 +18,7 @@ def get_dates():
             return birth_date, today
         except ValueError:
             print("please use YMD xxxx-xx-xx format")
+            sys.exit(0)
 
 def birth_date_conversion(birth_date, today):
     timedelta = today - birth_date
