@@ -9,7 +9,6 @@ def main():
     print(f"{words} minutes")
 
 def get_dates():
-    while True:
         user_input1 = input("What is your birthday? ")
         try:
             birth_date = datetime.datetime.strptime(user_input1, "%Y-%m-%d")
@@ -18,7 +17,8 @@ def get_dates():
             return birth_date, today
         except ValueError:
             print("please use YMD xxxx-xx-xx format")
-
+            sys.exit(1)
+            
 def birth_date_conversion(birth_date, today):
     timedelta = today - birth_date
     seconds_lived = timedelta.total_seconds()
